@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TV Chart Template</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="https://s3.tradingview.com/tv.js"></script>
+  </head>
+  <body data-theme="dark">
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Menu principal">
+        <div class="sidebar__brand">
+          <span class="sidebar__title">Menu</span>
+        </div>
+        <nav class="sidebar__nav">
+          <button
+            type="button"
+            class="nav-link active"
+            data-view-target="chart"
+            aria-pressed="true"
+          >
+            TV Charts
+          </button>
+          <button type="button" class="nav-link" data-view-target="swpe" aria-pressed="false">
+            SWPE
+          </button>
+        </nav>
+      </aside>
+
+      <main class="content-area">
+        <section class="view is-active" data-view="chart">
+          <div class="layout">
+            <header class="header">
+              <h1>TradingView Chart Template</h1>
+              <p>Monitore seus criptoativos favoritos com agilidade.</p>
+            </header>
+
+            <section class="control-panel" aria-label="Controles do gráfico">
+              <div class="symbol-group">
+                <label for="symbol-input">Símbolo</label>
+                <input
+                  id="symbol-input"
+                  name="symbol"
+                  type="text"
+                  placeholder="EXCHANGE:TICKER"
+                  autocomplete="off"
+                  spellcheck="false"
+                  aria-describedby="symbol-help"
+                />
+                <button id="apply-symbol" type="button">Aplicar</button>
+                <p id="symbol-help" class="help-text">
+                  Exemplos: BINANCE:BTCUSDT, BYBIT:ETHUSDT
+                </p>
+              </div>
+
+              <div class="interval-group" role="group" aria-label="Intervalos do gráfico">
+                <button type="button" data-interval="1">1</button>
+                <button type="button" data-interval="5">5</button>
+                <button type="button" data-interval="15">15</button>
+                <button type="button" data-interval="60" class="active">60</button>
+                <button type="button" data-interval="D">D</button>
+              </div>
+
+              <div class="theme-group">
+                <span id="theme-label">Tema</span>
+                <button id="theme-toggle" type="button" aria-labelledby="theme-label">
+                  Modo Escuro
+                </button>
+              </div>
+            </section>
+
+            <section class="status-bar" aria-live="polite">
+              <span id="status-message">Carregado: --</span>
+              <span id="error-message" role="alert"></span>
+            </section>
+
+            <section class="chart-wrapper" aria-label="Gráfico TradingView">
+              <div id="chart-container"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view view-swpe" data-view="swpe" hidden>
+          <div class="swpe-placeholder">
+            <h2>SWPE</h2>
+            <p>Conteúdo em breve.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
